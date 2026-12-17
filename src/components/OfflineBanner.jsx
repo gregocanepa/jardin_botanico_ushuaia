@@ -19,6 +19,7 @@ export default function OfflineBanner() {
   const [status, setStatus] = useState(supported ? 'checking' : 'hidden')
   const [progress, setProgress] = useState({ done: 0, total: 0 })
   const [fading, setFading] = useState(false)
+  const [retryOffline, setRetryOffline] = useState(false)
   const statusRef = useRef(status)
   statusRef.current = status
 
@@ -89,9 +90,12 @@ export default function OfflineBanner() {
 
   if (status === 'checking' || status === 'hidden') return null
 
-  const percent = status === 'done'
-    ? 100
-    : progress.total ? Math.round((progress.done / progress.total) * 100) : 0
+  const percent = status === 'done' ? 100 : unverifiedPercent(progress)
+
+  async function retry() {
+    const started = await retryDownload()
+    setRetryOffline(!started)
+  }
 
   return (
     <div className={`${styles.overlay} ${fading ? styles.fading : ''}`}>
@@ -102,7 +106,13 @@ export default function OfflineBanner() {
           <>
             <p className={styles.textEs} role="alert">No se pudo descargar todo el contenido para usar sin internet.</p>
             <p className={styles.textEn}>Couldn't download all the content for offline use.</p>
-            <button className={styles.primaryBtn} onClick={retryDownload}>Reintentar · Retry</button>
+            {retryOffline && (
+              <>
+                <p className={styles.textEs} role="status">Sin conexión. Conectate al Wi-Fi de la entrada y volvé a intentar.</p>
+                <p className={styles.textEn}>No connection. Connect to the entrance Wi-Fi and try again.</p>
+              </>
+            )}
+            <button className={styles.primaryBtn} onClick={retry}>Reintentar · Retry</button>
           </>
         ) : (
           <>
@@ -130,4 +140,9 @@ export default function OfflineBanner() {
       </div>
     </div>
   )
+}
+
+function unverifiedPercent({ done, total }) {
+  if (!total) return 0
+  return Math.min(99, Math.round((done / total) * 100))
 }

@@ -63,6 +63,25 @@ test('a failed download shows an error with "Reintentar", never "ready"', async 
   for (const a of allAudio) expect(cached).toContain(a)
 })
 
+test('retrying a partial download counts the files already cached in the progress', async ({ page, context }) => {
+  const lastAudio = allAudio.at(-1)
+  await context.route(`**${lastAudio}`, (route) => route.abort('internetdisconnected'))
+  await page.goto('/')
+  await expect(page.getByRole('button', { name: /Reintentar/ })).toBeVisible({ timeout: 15_000 })
+  const cachedBeforeRetry = await precachedPaths(page)
+  expect(cachedBeforeRetry).not.toContain(lastAudio)
+
+  await context.unroute(`**${lastAudio}`)
+  await slowAudio(context, 3000)
+  await page.getByRole('button', { name: /Reintentar/ }).click()
+  const bar = page.getByRole('progressbar')
+  await expect.poll(async () => Number(await bar.getAttribute('aria-valuenow')), { timeout: 2500 })
+    .toBeGreaterThanOrEqual(50)
+  await expect(banner(page)).toBeHidden({ timeout: 20_000 })
+  const cached = await precachedPaths(page)
+  for (const a of allAudio) expect(cached).toContain(a)
+})
+
 test('the visitor can continue without waiting, and the overlay comes back next time', async ({ page, context }) => {
   await slowAudio(context, 60_000)
   await page.goto('/')
