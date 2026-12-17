@@ -59,9 +59,42 @@ npm run preview   # Preview del build local
 
 ## Modo offline
 
-El service worker (generado por vite-plugin-pwa) cachea automáticamente:
-- Todos los archivos del build (HTML, JS, CSS)
-- Los archivos de `src/data/stations.json`
-- Imágenes y audios con estrategia cache-first
+### Modelo de descarga: todo en la primera visita
 
-Los visitantes deben abrir la app **una vez con WiFi** antes de entrar al jardín.
+En el jardín no hay señal, así que **todo el recorrido se descarga en la primera visita**,
+sin botón "Descargar recorrido": build (HTML/JS/CSS), íconos, y **todos** los audios e
+imágenes de `public/`, **en ambos idiomas**. El service worker (`src/sw.js`) lo precachea
+y `OfflineBanner` muestra el progreso real; recién avisa "listo" cuando verifica que cada
+archivo está en Cache Storage.
+
+Se eligió precache total en lugar de un botón con consentimiento explícito porque un
+visitante que no toca el botón en la entrada se queda sin contenido adentro del jardín, y
+ahí ya no hay forma de arreglarlo. El costo es una descarga más grande, que se controla
+con presupuestos que hacen **fallar el build**:
+
+| Límite | Valor | Dónde |
+|---|---|---|
+| Por archivo | 5 MB | `MAX_PRECACHE_FILE_SIZE_MB` en `vite.config.js` |
+| Total del recorrido | 50 MB | `MAX_PRECACHE_TOTAL_MB` en `vite.config.js` (`src/offline/precacheBudget.js`) |
+
+### Tamaño total
+
+`npm run build` imprime el total real: `precache  N entries (X KiB)`.
+
+- **Hoy (contenido de ejemplo, 2 estaciones):** 10 archivos, **0,6 MB** (JS ~0,2 MB, 4 audios ~0,4 MB, sin fotos).
+- **Estimación con contenido real**, por estación: 2 audios (es + en) de ~2,5 min en AAC
+  mono 64 kbps ≈ 2,4 MB, + 2 fotos de ~250 KB ≈ 0,5 MB → **~3 MB por estación**.
+  - 15 estaciones ≈ 45 MB (entra en el presupuesto)
+  - 20 estaciones ≈ 58 MB (no entra: bajar el audio a 48 kbps → ~46 MB)
+- **Tiempo de descarga** de 45 MB: ~40 s con 10 Mbps, ~3 min con 2 Mbps. Confirmar el ancho de
+  banda del Wi-Fi de la entrada.
+
+Si el contenido real no entra, en este orden: re-exportar audio (mono, menor bitrate),
+redimensionar fotos (~1200 px, WebP), y recién después evaluar descargar solo el idioma
+elegido (reduce el audio a la mitad) antes de subir el presupuesto.
+
+### Para el visitante
+
+- Abrir la app **una vez con Wi-Fi** en la entrada y esperar a que el aviso diga que está lista.
+- Usar **el mismo navegador** para el QR de la entrada y los de las estaciones (la caché es por navegador).
+- Probar offline localmente: `npm run build && npm run preview`.

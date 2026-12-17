@@ -24,4 +24,11 @@ describe('index.html', () => {
     expect(links.some((l) => l.rel === 'manifest')).toBe(false)
     expect(html).not.toMatch(/<meta[^>]*apple-mobile-web-app-capable/)
   })
+
+  it('allows pinch-zoom (WCAG 1.4.4): viewport has no maximum-scale or user-scalable=no', () => {
+    const viewport = html.match(/<meta[^>]*name="viewport"[^>]*content="([^"]+)"/)?.[1]
+    expect(viewport).toBeDefined()
+    expect(viewport).not.toMatch(/maximum-scale/)
+    expect(viewport).not.toMatch(/user-scalable\s*=\s*(no|0)/)
+  })
 })
