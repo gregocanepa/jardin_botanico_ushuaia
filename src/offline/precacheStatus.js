@@ -31,7 +31,9 @@ export function onPrecacheProgress(onProgress) {
 /** Calls onFail() if the installing service worker dies (a file failed to download). */
 export function watchInstallFailure(registration, onFail) {
   const watch = (sw) => {
-    sw?.addEventListener('statechange', () => {
+    if (!sw) return
+    if (sw.state === 'redundant') return onFail()
+    sw.addEventListener('statechange', () => {
       if (sw.state === 'redundant') onFail()
     })
   }
@@ -39,8 +41,14 @@ export function watchInstallFailure(registration, onFail) {
   registration.addEventListener('updatefound', () => watch(registration.installing))
 }
 
-/** Starts the download from scratch: drop the service worker and reload. */
+/**
+ * Starts the download again: drop the service worker and reload. Files already
+ * in the precache are kept and not downloaded twice. Without a connection it
+ * does nothing and resolves false: the reload would fail and leave the visitor
+ * on the browser's error page.
+ */
 export async function retryDownload() {
+  if (!navigator.onLine) return false
   const registrations = await navigator.serviceWorker.getRegistrations()
   await Promise.all(registrations.map((r) => r.unregister()))
   location.reload()

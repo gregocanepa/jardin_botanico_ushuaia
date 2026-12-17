@@ -34,38 +34,36 @@ registerRoute(
   }
 )
 
-// Download progress for the OfflineBanner: every file stored in the precache
-// during install is reported to the open pages as { done, total }.
-let precachedCount = 0
-addPlugins([
-  {
-    cacheDidUpdate: async () => {
-      precachedCount++
-      const pages = await self.clients.matchAll({ type: 'window', includeUncontrolled: true })
-      for (const page of pages) {
-        page.postMessage({ type: 'PRECACHE_PROGRESS', done: precachedCount, total: PRECACHE_MANIFEST.length })
-      }
-    },
-  },
-])
+// Download progress for the OfflineBanner: when the install starts and after
+// every file stored in the precache, the open pages get { done, total } counted
+// from Cache Storage, so files kept from an earlier, failed attempt count too.
+async function reportPrecacheProgress() {
+  const { cached, total } = await precacheStatus()
+  const pages = await self.clients.matchAll({ type: 'window', includeUncontrolled: true })
+  for (const page of pages) {
+    page.postMessage({ type: 'PRECACHE_PROGRESS', done: cached, total })
+  }
+}
+self.addEventListener('install', (event) => event.waitUntil(reportPrecacheProgress()))
+addPlugins([{ cacheDidUpdate: reportPrecacheProgress }])
 
 // JS/CSS/HTML, audio and images from public/ (see globPatterns in vite.config.js)
 precacheAndRoute(PRECACHE_MANIFEST)
+
+async function precacheStatus() {
+  const cache = await caches.open(cacheNames.precache)
+  const stored = new Set((await cache.keys()).map((request) => request.url))
+  const cached = PRECACHE_MANIFEST.filter((entry) =>
+    stored.has(getCacheKeyForURL(typeof entry === 'string' ? entry : entry.url))
+  ).length
+  return { total: PRECACHE_MANIFEST.length, cached }
+}
 
 // The page asks "is everything really in Cache Storage?" before telling the
 // visitor the tour works offline. Answers { total, cached }.
 self.addEventListener('message', (event) => {
   if (event.data?.type !== 'GET_PRECACHE_STATUS') return
-  event.waitUntil(
-    (async () => {
-      const cache = await caches.open(cacheNames.precache)
-      const stored = new Set((await cache.keys()).map((request) => request.url))
-      const cached = PRECACHE_MANIFEST.filter((entry) =>
-        stored.has(getCacheKeyForURL(typeof entry === 'string' ? entry : entry.url))
-      ).length
-      event.ports[0]?.postMessage({ total: PRECACHE_MANIFEST.length, cached })
-    })()
-  )
+  event.waitUntil(precacheStatus().then((status) => event.ports[0]?.postMessage(status)))
 })
 cleanupOutdatedCaches()
 
