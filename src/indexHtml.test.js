@@ -1,5 +1,4 @@
 // @vitest-environment node
-// SW-006: every icon / asset linked from index.html must exist in public/.
 import { describe, it, expect } from 'vitest'
 import { readFileSync, existsSync } from 'node:fs'
 

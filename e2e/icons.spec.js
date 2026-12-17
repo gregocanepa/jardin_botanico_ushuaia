@@ -1,4 +1,3 @@
-// SW-006: icons load in the production build, offline too, and there is no manifest.
 import { test, expect } from '@playwright/test'
 import { loadAndWaitForOffline, precachedPaths } from './helpers.js'
 

@@ -1,5 +1,3 @@
-// jsdom doesn't implement media playback, so play()/pause()/paused are stubbed
-// and the tests fire the <audio> events a real browser would.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, fireEvent, act } from '@testing-library/react'
 import AudioPlayer from './AudioPlayer.jsx'
@@ -42,7 +40,7 @@ describe('AudioPlayer', () => {
     const { audio } = renderPlayer()
 
     fireEvent.click(playButton())
-    expect(playButton()).toBeInTheDocument() // still loading: no pause icon yet
+    expect(playButton()).toBeInTheDocument()
 
     await act(async () => {
       paused = false
@@ -133,7 +131,7 @@ describe('AudioPlayer', () => {
     await act(async () => { fireEvent.click(playButton()) })
     expect(screen.getByRole('alert')).toBeInTheDocument()
 
-    playImpl = () => new Promise(() => {}) // pending
+    playImpl = () => new Promise(() => {})
     fireEvent.click(playButton())
 
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
@@ -162,7 +160,7 @@ describe('AudioPlayer', () => {
     it('follows durationchange (e.g. Infinity first, real length later)', () => {
       const { audio } = renderPlayer({ duration: '2:34' })
       loadMetadata(audio, Infinity)
-      expect(screen.getByText('2:34')).toBeInTheDocument() // unknown yet: keep fallback
+      expect(screen.getByText('2:34')).toBeInTheDocument()
 
       vi.spyOn(audio, 'duration', 'get').mockReturnValue(73)
       act(() => { audio.dispatchEvent(new Event('durationchange')) })
@@ -180,7 +178,7 @@ describe('AudioPlayer', () => {
     it('goes back to the new fallback when src changes', () => {
       const { audio, rerender } = renderPlayer({ duration: '2:34' })
       loadMetadata(audio, 9.11)
-      vi.spyOn(audio, 'duration', 'get').mockReturnValue(NaN) // new src: length unknown
+      vi.spyOn(audio, 'duration', 'get').mockReturnValue(NaN)
 
       rerender(<AudioPlayer src="/audio/b.mp4" duration="2:10" label="Narration" />)
 

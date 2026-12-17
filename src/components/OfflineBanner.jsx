@@ -8,12 +8,6 @@ import {
 } from '../offline/precacheStatus'
 import styles from './OfflineBanner.module.css'
 
-// checking    → asking the SW whether everything is already cached (renders nothing)
-// downloading → first visit, files being cached (real progress)
-// error       → download failed or content missing from the cache
-// done        → verified complete: fill the bar, fade out
-// hidden      → nothing to show (all cached, unsupported, or dismissed)
-
 export default function OfflineBanner() {
   const supported = typeof navigator !== 'undefined' && 'serviceWorker' in navigator
   const [status, setStatus] = useState(supported ? 'checking' : 'hidden')
@@ -23,7 +17,6 @@ export default function OfflineBanner() {
   const statusRef = useRef(status)
   statusRef.current = status
 
-  // Listen for progress before the SW is registered, so no message is missed.
   useEffect(() => {
     if (!supported) return
     return onPrecacheProgress((p) => setProgress((prev) => (p.done > prev.done ? p : prev)))
@@ -34,8 +27,6 @@ export default function OfflineBanner() {
   } = useRegisterSW({
     onRegisteredSW(_url, registration) {
       if (!registration) return
-      // First visit: show the overlay only once a SW is really installing.
-      // (No registration at all — dev server, blocked SW — means nothing to wait for.)
       if ((registration.installing || registration.waiting) && statusRef.current === 'checking') {
         setStatus('downloading')
       }
@@ -44,27 +35,25 @@ export default function OfflineBanner() {
       })
     },
     onRegisterError() {
-      setStatus('hidden') // no offline support; the app still works online
+      setStatus('hidden')
     },
   })
 
-  // On load: is the content already cached? (second visit, QR deep link)
   useEffect(() => {
     if (!supported) return
     let cancelled = false
     ;(async () => {
       const registration = await navigator.serviceWorker.getRegistration()
-      if (!registration?.active) return // first visit: onRegisteredSW decides
+      if (!registration?.active) return
       const result = await getPrecacheStatus()
       if (cancelled) return
       if (!result || result.complete) setStatus('hidden')
       else if (registration.installing || registration.waiting) setStatus('downloading')
-      else setStatus('error') // SW active but files missing (e.g. evicted by the browser)
+      else setStatus('error')
     })()
     return () => { cancelled = true }
   }, [supported])
 
-  // The SW finished installing: verify before telling the visitor it's ready.
   useEffect(() => {
     if (!offlineReady) return
     let cancelled = false
