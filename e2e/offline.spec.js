@@ -1,5 +1,3 @@
-// Offline behaviour — the core promise of the app. Simulates a visitor who
-// opens the app at the entrance Wi-Fi and then walks into the garden with no signal.
 import { test, expect } from '@playwright/test'
 import { allAudio, byOrder, publicImages, loadAndWaitForOffline, precachedPaths } from './helpers.js'
 
@@ -9,7 +7,6 @@ test.describe('after the first visit, offline', () => {
     await context.setOffline(true)
   })
 
-  // SW-001 / SW-023: everything is downloaded at the entrance.
   test('every audio file and image is in the precache', async ({ page }) => {
     const cached = await precachedPaths(page)
     for (const path of [...allAudio, ...publicImages]) {
@@ -35,8 +32,6 @@ test.describe('after the first visit, offline', () => {
     }
   })
 
-  // SW-002: the precache must answer Range requests with 206, or seeking
-  // breaks offline and iOS Safari refuses to play.
   for (const path of allAudio) {
     test(`audio ${path} answers Range requests with 206`, async ({ page }) => {
       const res = await page.evaluate(async (p) => {
@@ -76,8 +71,6 @@ test.describe('after the first visit, offline', () => {
       .toBeGreaterThan(0.2)
   })
 
-  // The audioDuration in stations.json is only a fallback: the page shows the
-  // file's real length, read from its metadata before pressing play.
   test('shows the real audio duration, not the one in the JSON', async ({ page }) => {
     const station = byOrder[0]
     await page.goto(`/estacion/${station.slug}`)

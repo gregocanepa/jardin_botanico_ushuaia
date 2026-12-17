@@ -20,7 +20,6 @@
   color: var(--color-border);
 }
 
-/* Used on dark (sage) header backgrounds */
 .light {
   color: rgba(245, 237, 224, 0.6);
   border-color: rgba(245, 237, 224, 0.25);

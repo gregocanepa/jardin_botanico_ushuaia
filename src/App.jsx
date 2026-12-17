@@ -11,11 +11,9 @@ export default function App() {
   return (
     <ErrorBoundary>
       <LanguageProvider>
-        {/* If the download overlay breaks, the tour still works (online) */}
         <ErrorBoundary fallback={null}>
           <OfflineBanner />
         </ErrorBoundary>
-        {/* A broken page doesn't take the rest down; going to another URL clears the error */}
         <ErrorBoundary resetKey={pathname}>
           <Routes>
             <Route path="/" element={<Home />} />

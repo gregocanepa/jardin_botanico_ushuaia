@@ -1,6 +1,4 @@
 // @vitest-environment node
-// Content integrity for stations.json (the single source of truth).
-// These run on every `npm test` so broken content is caught before deploy.
 import { describe, it, expect } from 'vitest'
 import { existsSync, readdirSync, statSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -24,8 +22,6 @@ describe('stations.json', () => {
   })
 })
 
-// SW-003: files over the precache limit would be left out of offline mode.
-// The build fails too, but this catches it earlier and names the fix.
 describe('public/ assets', () => {
   const MAX_BYTES = MAX_PRECACHE_FILE_SIZE_MB * 1024 * 1024
   const files = ['audio', 'images'].flatMap((dir) =>

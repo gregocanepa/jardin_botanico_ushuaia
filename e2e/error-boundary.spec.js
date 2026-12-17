@@ -1,11 +1,7 @@
-// SW-005: a runtime error in the production build shows a way out, not a blank screen.
-// Real trigger: an unknown language saved in localStorage ('fr') makes the
-// pages read strings that don't exist and throw while rendering.
 import { test, expect } from '@playwright/test'
 
 async function breakLanguage(page) {
   await page.goto('/')
-  // Let the first-visit download finish, so its overlay doesn't cover the page
   const banner = page.getByText('Descargando contenido para uso sin internet')
   await expect(banner).toBeVisible()
   await expect(banner).toBeHidden({ timeout: 20_000 })

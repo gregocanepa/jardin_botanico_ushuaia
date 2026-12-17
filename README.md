@@ -59,6 +59,12 @@ npm run preview   # Preview del build local
 2. En Cloudflare Pages: conectá el repo, build command `npm run build`, output directory `dist`
 3. Listo — la URL de prueba es `tu-proyecto.pages.dev`
 
+Deploy manual (sin pasar por GitHub), con la configuración de `wrangler.toml`:
+
+```bash
+npm run build && npx wrangler pages deploy
+```
+
 ## Modo offline
 
 ### Modelo de descarga: todo en la primera visita

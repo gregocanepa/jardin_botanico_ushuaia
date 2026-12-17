@@ -8,10 +8,6 @@ export const publicImages = readdirSync(new URL('../public/images/', import.meta
   .filter((f) => /\.(jpe?g|png|webp)$/i.test(f))
   .map((f) => `/images/${f}`)
 
-/**
- * Loads the app and waits until the service worker is active, controls the
- * page and has finished precaching (what a visitor does at the entrance Wi-Fi).
- */
 export async function loadAndWaitForOffline(page) {
   await page.goto('/')
   await page.evaluate(async () => {
@@ -22,7 +18,6 @@ export async function loadAndWaitForOffline(page) {
   })
 }
 
-/** Paths stored in the precache (Cache Storage). */
 export async function precachedPaths(page) {
   return page.evaluate(async () => {
     const paths = []

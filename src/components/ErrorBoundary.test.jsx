@@ -1,4 +1,3 @@
-// SW-005 / SW-037: a runtime error must show a way out, never a blank screen.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import ErrorBoundary from './ErrorBoundary.jsx'
@@ -30,7 +29,7 @@ function Boom() {
 beforeEach(() => {
   crash.station = false
   crash.banner = false
-  vi.spyOn(console, 'error').mockImplementation(() => {}) // React logs caught errors
+  vi.spyOn(console, 'error').mockImplementation(() => {})
 })
 afterEach(() => vi.restoreAllMocks())
 
@@ -83,6 +82,6 @@ describe('App error handling', () => {
     crash.banner = true
     renderApp('/')
     expect(fallback()).not.toBeInTheDocument()
-    expect(screen.getAllByRole('button').length).toBeGreaterThan(0) // station list
+    expect(screen.getAllByRole('button').length).toBeGreaterThan(0)
   })
 })
