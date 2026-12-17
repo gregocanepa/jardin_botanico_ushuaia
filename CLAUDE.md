@@ -48,6 +48,7 @@ memory-bank/          # Persistent context for Claude Code sessions
 - No external UI libraries
 
 ### Station data shape
+Schema: `src/data/stations.schema.json` (`additionalProperties: false` — a new field must be added to the schema too). `src/data/validateStations.js` runs it plus the checks a schema can't express (unique `id`/`slug`/`order`, same `facts` keys per language, assets exist in `public/`). It runs on `npm run validate:content`, before every `npm run build`, and in CI (`.github/workflows/ci.yml`).
 ```json
 {
   "id": 1,
@@ -103,6 +104,9 @@ memory-bank/          # Persistent context for Claude Code sessions
 - `src/data/stations.test.js` validates content: unique ids/slugs/order, URL-safe slugs, both languages, and that every audio/image path exists in `public/`
 - Known bugs not fixed yet are `it.todo` / `test.fixme` named with their task ID (e.g. `SW-007`). When fixing one, turn its test on
 - Every fix or feature should come with a test that fails without it
+
+## Git
+- Commits are made by a developer. The agent never commits (including amend, merges or `/ship`-style flows) unless explicitly ordered to in that moment — leave changes uncommitted and report which files changed and on which branch
 
 ## What NOT to do
 - Do not move audio/images to `src/assets/` — paths break in production
