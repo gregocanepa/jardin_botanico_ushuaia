@@ -9,20 +9,13 @@ function formatTime(seconds) {
 
 export default function AudioPlayer({ src, duration, label, errorText }) {
   const audioRef = useRef(null)
-  // `playing` follows the <audio> element's own events ('playing' / 'pause'),
-  // never the click: play() is async and can fail (autoplay policy, missing
-  // file, offline without cache), so the UI only shows "pause" once sound starts.
   const [playing, setPlaying] = useState(false)
   const [progress, setProgress] = useState(0)
   const [currentTime, setCurrentTime] = useState('0:00')
   const [error, setError] = useState(false)
-  // Real length of the file, read from its metadata. `duration` (audioDuration
-  // in stations.json) is only shown until the metadata arrives — e.g. on iOS,
-  // which ignores preload="metadata" and only loads the file on play.
   const [realDuration, setRealDuration] = useState(null)
 
   useEffect(() => {
-    // New src (another station, or a language switch): start from scratch.
     setPlaying(false)
     setProgress(0)
     setCurrentTime('0:00')
@@ -32,11 +25,10 @@ export default function AudioPlayer({ src, duration, label, errorText }) {
     const audio = audioRef.current
     if (!audio) return
 
-    // Infinity/NaN until the browser knows the length: keep the fallback.
     const readDuration = () => {
       if (Number.isFinite(audio.duration) && audio.duration > 0) setRealDuration(audio.duration)
     }
-    readDuration() // metadata may already be loaded
+    readDuration()
 
     const onTimeUpdate = () => {
       const pct = (audio.currentTime / audio.duration) * 100
@@ -85,10 +77,8 @@ export default function AudioPlayer({ src, duration, label, errorText }) {
     }
     setError(false)
     const result = audio.play()
-    // Older browsers return undefined instead of a promise.
     if (result && typeof result.catch === 'function') {
       result.catch((err) => {
-        // AbortError: paused or src changed before playback started — not a failure.
         if (err?.name === 'AbortError') return
         setPlaying(false)
         setError(true)
@@ -106,8 +96,6 @@ export default function AudioPlayer({ src, duration, label, errorText }) {
 
   return (
     <div className={styles.player}>
-      {/* El audio solo se carga si hay un src real. preload="metadata" pide solo
-          la cabecera del archivo para mostrar la duración real antes de reproducir */}
       {src && <audio ref={audioRef} src={src} preload="metadata" />}
 
       <button

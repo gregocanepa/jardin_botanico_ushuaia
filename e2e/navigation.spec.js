@@ -1,4 +1,3 @@
-// Online navigation on the production build.
 import { test, expect } from '@playwright/test'
 import { byOrder } from './helpers.js'
 

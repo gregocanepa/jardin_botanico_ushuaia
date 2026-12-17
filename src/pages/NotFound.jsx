@@ -1,8 +1,6 @@
 import { Link } from 'react-router-dom'
 import styles from './NotFound.module.css'
 
-// Unknown URL or station slug (e.g. an old or mistyped QR). Shown in both
-// languages: the visitor may have landed here before choosing one.
 export default function NotFound() {
   return (
     <div className={styles.wrap}>

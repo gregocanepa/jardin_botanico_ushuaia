@@ -2,7 +2,6 @@ import { defineConfig, devices } from '@playwright/test'
 
 const PORT = 4173
 
-// E2E tests run against the PRODUCTION build (service worker only exists there).
 export default defineConfig({
   testDir: './e2e',
   timeout: 30_000,
@@ -17,8 +16,6 @@ export default defineConfig({
   projects: [
     {
       name: 'mobile-chrome',
-      // Google Chrome, not Playwright's Chromium: Chromium has no AAC codec,
-      // so the .mp4 narration cannot play there (same as VS Code's browser).
       use: { ...devices['Pixel 7'], channel: 'chrome' },
     },
   ],

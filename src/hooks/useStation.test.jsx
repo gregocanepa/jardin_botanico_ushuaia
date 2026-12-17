@@ -1,11 +1,9 @@
-// SW-008: a translation missing in stations.json falls back to Spanish instead of crashing.
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { resolve } from './useStation'
 import { renderApp } from '../test/renderApp.jsx'
 
-// A station whose English translation is incomplete (e.g. content added in a hurry)
 const partial = vi.hoisted(() => ({
   id: 1,
   slug: 'parcial',
@@ -59,7 +57,7 @@ describe('Station page with an incomplete English translation', () => {
     const { container } = renderApp('/estacion/parcial')
     await userEvent.click(screen.getAllByRole('button', { name: 'Change language' })[0])
 
-    expect(screen.queryByRole('alert')).not.toBeInTheDocument() // no ErrorBoundary fallback
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 1, name: 'Ferns' })).toBeInTheDocument()
     expect(screen.getByText('Descripción en español.')).toBeInTheDocument()
     expect(screen.getByText('Polypodiaceae')).toBeInTheDocument()

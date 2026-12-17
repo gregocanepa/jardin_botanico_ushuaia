@@ -1,4 +1,3 @@
-// Routing, station rendering and language switching (jsdom, no service worker).
 import { describe, it, expect } from 'vitest'
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -87,7 +86,6 @@ describe('Not found', () => {
     expectNotFound()
   })
 
-  // SW-007: an old or mistyped QR used to show 'Station "x" not found' (debug text)
   it('an unknown station slug shows the NotFound page, not the debug text', () => {
     renderApp('/estacion/no-existe')
     expectNotFound()

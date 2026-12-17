@@ -16,7 +16,7 @@ export default function Station() {
   const s = strings[lang]
 
   if (loading) return <div className={styles.loading}>{s.loading}</div>
-  if (error || !station) return <NotFound /> // unknown slug (old or mistyped QR)
+  if (error || !station) return <NotFound />
 
   const currentIndex = stations.findIndex(st => st.slug === slug)
   const nextStation  = stations[currentIndex + 1] ?? null
@@ -24,7 +24,6 @@ export default function Station() {
   return (
     <div className={styles.page}>
 
-      {/* Nav */}
       <nav className={styles.nav}>
         <button className={styles.back} onClick={() => navigate('/')}>
           {s.back}
@@ -35,7 +34,6 @@ export default function Station() {
         <LanguageToggle />
       </nav>
 
-      {/* Hero */}
       <header className={styles.hero}>
         <div className={styles.heroContent}>
           <span className={styles.badge}>{s.stationLabel} {station.order}</span>
@@ -44,19 +42,16 @@ export default function Station() {
         </div>
       </header>
 
-      {/* Audio */}
       <section className={styles.section}>
         <p className={styles.label}>{s.audioGuide}</p>
         <AudioPlayer src={station.audio} duration={station.audioDuration} label={s.narration} errorText={s.audioError} />
       </section>
 
-      {/* Descripción */}
       <section className={styles.section}>
         <p className={styles.label}>{s.about}</p>
         <p className={styles.body}>{station.description}</p>
       </section>
 
-      {/* Facts */}
       <section className={styles.section}>
         <p className={styles.label}>{s.data}</p>
         <div className={styles.factsGrid}>
@@ -69,7 +64,6 @@ export default function Station() {
         </div>
       </section>
 
-      {/* Tags */}
       <section className={styles.section}>
         <p className={styles.label}>{s.features}</p>
         <div className={styles.tags}>
@@ -79,7 +73,6 @@ export default function Station() {
         </div>
       </section>
 
-      {/* Links */}
       {station.links?.length > 0 && (
         <section className={styles.section}>
           <p className={styles.label}>{s.references}</p>
@@ -100,7 +93,6 @@ export default function Station() {
         </section>
       )}
 
-      {/* Navegación entre estaciones */}
       <div className={styles.navBar}>
         <button
           className={styles.btnSecondary}
