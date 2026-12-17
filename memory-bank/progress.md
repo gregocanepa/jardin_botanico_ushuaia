@@ -14,7 +14,7 @@
 - [x] Folder structure defined and created
 
 ### Codebase
-- [x] `vite.config.js` with PWA configured (SW, manifest, cache strategies)
+- [x] `vite.config.js` with vite-plugin-pwa (custom SW, precache-all, 50 MB budget, no manifest)
 - [x] `App.jsx` with routing: `/` and `/estacion/:slug`
 - [x] `src/index.css` with global CSS variables and reset
 - [x] `useStation.js` hook (data access abstraction)
@@ -40,7 +40,7 @@
 - [ ] Garden map on Home screen (image or SVG)
 - [ ] Photo gallery on Station page
 - [ ] Welcome screen with offline download instructions
-- [ ] Download progress indicator on first visit
+- [x] Download progress indicator on first visit (real progress, verified against Cache Storage — SW-004)
 - [ ] WebP image support for better performance
 
 ### Deploy and QR
@@ -50,7 +50,7 @@
 - [ ] Define final domain
 
 ### Optional / future
-- [ ] Bilingual support (Spanish / English)
+- [x] Bilingual support (Spanish / English)
 - [ ] Accessibility: adjustable text size
 - [ ] Basic analytics (QR scan counts per station)
 - [ ] CMS migration if the garden team wants to edit content without touching code
