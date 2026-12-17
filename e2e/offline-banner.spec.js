@@ -79,3 +79,23 @@ test('second visit with everything cached: no overlay (QR deep link goes straigh
   await expect(page.getByRole('heading', { level: 1, name: 'Orquídeas' })).toBeVisible()
   await expect(banner(page)).toBeHidden()
 })
+
+test('SW active but a file missing from Cache Storage (evicted): error, never "ready"', async ({ page }) => {
+  await page.goto('/')
+  await waitForDownload(page)
+
+  // The browser evicts one narration file from the precache.
+  await page.evaluate(async (audio) => {
+    for (const name of await caches.keys()) {
+      if (!name.includes('precache')) continue
+      const cache = await caches.open(name)
+      for (const req of await cache.keys()) {
+        if (new URL(req.url).pathname === audio) await cache.delete(req)
+      }
+    }
+  }, allAudio[0])
+
+  await page.reload()
+  await expect(page.getByText(/No se pudo descargar/)).toBeVisible()
+  await expect(page.getByRole('button', { name: /Reintentar/ })).toBeVisible()
+})
