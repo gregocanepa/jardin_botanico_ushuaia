@@ -89,3 +89,17 @@ test.describe('after the first visit, offline', () => {
     await expect(page.getByText(real, { exact: true })).toBeVisible()
   })
 })
+
+test('without the cached app, a QR deep link shows the "go back to the Wi-Fi" page', async ({ page, context }) => {
+  await loadAndWaitForOffline(page)
+  await page.evaluate(async () => {
+    for (const name of await caches.keys()) await caches.delete(name)
+  })
+  await context.setOffline(true)
+
+  const response = await page.goto(`/estacion/${byOrder[0].slug}`)
+  expect(response.status()).toBe(503)
+  await expect(page.getByRole('heading', { name: 'Sin conexión' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'No connection' })).toBeVisible()
+  await expect(page.getByText(/conectate al Wi-Fi/)).toBeVisible()
+})

@@ -11,6 +11,7 @@ import {
 import { registerRoute, NavigationRoute } from 'workbox-routing'
 import { createPartialResponse } from 'workbox-range-requests'
 import { clientsClaim, cacheNames } from 'workbox-core'
+import { offlinePageHtml, OFFLINE_PAGE_STATUS } from './offline/offlinePage.js'
 
 const PRECACHE_MANIFEST = self.__WB_MANIFEST
 
@@ -70,7 +71,19 @@ cleanupOutdatedCaches()
 
 // SPA: any navigation (/estacion/:slug, etc.) is answered with index.html,
 // so QR deep links work offline.
-registerRoute(new NavigationRoute(createHandlerBoundToURL('index.html')))
+const appShell = createHandlerBoundToURL('index.html')
+registerRoute(
+  new NavigationRoute(async (options) => {
+    try {
+      return await appShell(options)
+    } catch {
+      return new Response(offlinePageHtml(), {
+        status: OFFLINE_PAGE_STATUS,
+        headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
+      })
+    }
+  })
+)
 
 // Delete caches from the previous generateSW setup (runtime audio/image caches),
 // which would otherwise keep a duplicate copy of every file on the phone.

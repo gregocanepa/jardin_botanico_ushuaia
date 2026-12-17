@@ -97,4 +97,5 @@ elegido (reduce el audio a la mitad) antes de subir el presupuesto.
 
 - Abrir la app **una vez con Wi-Fi** en la entrada y esperar a que el aviso diga que está lista.
 - Usar **el mismo navegador** para el QR de la entrada y los de las estaciones (la caché es por navegador).
+- Si un teléfono **nunca** abrió la app y escanea un QR sin señal, el navegador muestra su propio error (no hay forma de evitarlo desde la app): el cartel de cada QR debería decir *"¿No carga? Abrilo primero en el Wi-Fi de la entrada"*. Si la app estaba instalada pero el navegador borró la caché, la app muestra ese mismo mensaje.
 - Probar offline localmente: `npm run build && npm run preview`.
