@@ -1,13 +1,30 @@
 import { createContext, useContext, useState } from 'react'
 
 const LanguageContext = createContext()
+const STORAGE_KEY = 'lang'
+
+function readStoredLang() {
+  try {
+    return window.localStorage.getItem(STORAGE_KEY)
+  } catch {
+    return null
+  }
+}
+
+function storeLang(lang) {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, lang)
+  } catch {
+    return
+  }
+}
 
 export function LanguageProvider({ children }) {
-  const [lang, setLang] = useState(() => localStorage.getItem('lang') || 'es')
+  const [lang, setLang] = useState(() => readStoredLang() || 'es')
 
   const toggle = () => {
     const next = lang === 'es' ? 'en' : 'es'
-    localStorage.setItem('lang', next)
+    storeLang(next)
     setLang(next)
   }
 
