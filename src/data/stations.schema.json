@@ -1,0 +1,100 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "stations.schema.json",
+  "title": "Estaciones del recorrido",
+  "type": "array",
+  "minItems": 1,
+  "items": { "$ref": "#/definitions/station" },
+  "definitions": {
+    "nonEmptyString": { "type": "string", "pattern": "\\S" },
+    "translatedString": {
+      "type": "object",
+      "required": ["es", "en"],
+      "additionalProperties": false,
+      "properties": {
+        "es": { "$ref": "#/definitions/nonEmptyString" },
+        "en": { "$ref": "#/definitions/nonEmptyString" }
+      }
+    },
+    "facts": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/definitions/nonEmptyString" }
+    },
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/nonEmptyString" }
+    },
+    "audioPath": { "type": "string", "pattern": "^/audio/[^/]+\\.mp4$" },
+    "station": {
+      "type": "object",
+      "required": [
+        "id",
+        "slug",
+        "order",
+        "name",
+        "scientificName",
+        "shortDescription",
+        "description",
+        "facts",
+        "tags",
+        "audio"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "integer", "minimum": 1 },
+        "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+        "order": { "type": "integer", "minimum": 1 },
+        "name": { "$ref": "#/definitions/translatedString" },
+        "scientificName": { "$ref": "#/definitions/nonEmptyString" },
+        "shortDescription": { "$ref": "#/definitions/translatedString" },
+        "description": { "$ref": "#/definitions/translatedString" },
+        "facts": {
+          "type": "object",
+          "required": ["es", "en"],
+          "additionalProperties": false,
+          "properties": {
+            "es": { "$ref": "#/definitions/facts" },
+            "en": { "$ref": "#/definitions/facts" }
+          }
+        },
+        "tags": {
+          "type": "object",
+          "required": ["es", "en"],
+          "additionalProperties": false,
+          "properties": {
+            "es": { "$ref": "#/definitions/tags" },
+            "en": { "$ref": "#/definitions/tags" }
+          }
+        },
+        "audio": {
+          "type": "object",
+          "required": ["es", "en"],
+          "additionalProperties": false,
+          "properties": {
+            "es": { "$ref": "#/definitions/audioPath" },
+            "en": { "$ref": "#/definitions/audioPath" }
+          }
+        },
+        "audioDuration": { "type": "string", "pattern": "^\\d+:[0-5]\\d$" },
+        "images": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^/images/[^/]+\\.(jpe?g|png|webp)$" }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["label", "url"],
+            "additionalProperties": false,
+            "properties": {
+              "label": { "$ref": "#/definitions/nonEmptyString" },
+              "url": { "type": "string", "pattern": "^https://" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

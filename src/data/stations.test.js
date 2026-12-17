@@ -3,19 +3,20 @@ import { describe, it, expect } from 'vitest'
 import { existsSync, readdirSync, statSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import stations from './stations.json'
+import packageJson from '../../package.json'
+import { validateStations } from './validateStations.js'
 import { MAX_PRECACHE_FILE_SIZE_MB } from '../../vite.config.js'
 
 const PUBLIC_DIR = fileURLToPath(new URL('../../public', import.meta.url))
-const LANGS = ['es', 'en']
-const TRANSLATED_FIELDS = ['name', 'shortDescription', 'description', 'facts', 'tags', 'audio']
 
 const publicFileExists = (path) => existsSync(PUBLIC_DIR + path)
 
 describe('stations.json', () => {
-  it('has at least one station', () => {
-    expect(stations.length).toBeGreaterThan(0)
+  it('passes the content validation (schema, unique ids/slugs/order, both languages, assets in public/)', () => {
+    expect(validateStations(stations, { assetExists: publicFileExists })).toEqual([])
   })
 
+<<<<<<< Updated upstream
   it.each(['id', 'slug', 'order'])('has unique %s values', (field) => {
     const values = stations.map((s) => s[field])
     expect(new Set(values).size).toBe(values.length)
@@ -53,6 +54,11 @@ describe('stations.json', () => {
         expect(publicFileExists(path), `missing public${path}`).toBe(true)
       }
     })
+=======
+  it('is validated before every build', () => {
+    expect(packageJson.scripts['validate:content']).toBe('node scripts/validate-stations.js')
+    expect(packageJson.scripts.build).toMatch(/^npm run validate:content && /)
+>>>>>>> Stashed changes
   })
 })
 

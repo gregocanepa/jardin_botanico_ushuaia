@@ -40,6 +40,7 @@ src/
 ```bash
 npm install       # Instalar dependencias
 npm run dev       # Dev server en localhost:5173
+npm run validate:content  # Valida src/data/stations.json (también corre en build y en CI)
 npm run build     # Build de producción (genera /dist)
 npm run preview   # Preview del build local
 ```
@@ -50,6 +51,7 @@ npm run preview   # Preview del build local
 2. Subí el audio a `public/audio/{slug}-es.mp4` y `public/audio/{slug}-en.mp4`
 3. Subí las imágenes a `public/images/` (`{slug}-1.jpg`, `{slug}-2.jpg`…) y referencialas en el JSON como `/images/{slug}-1.jpg`
 4. El QR de esa estación debe apuntar a `/estacion/{slug}`
+5. Corré `npm run validate:content`: chequea el JSON contra `src/data/stations.schema.json` (campos obligatorios, ambos idiomas, slug URL-safe, `id`/`slug`/`order` sin repetir, mismas claves de `facts` en los dos idiomas, audios e imágenes presentes en `public/`). Si falla, `npm run build` también falla
 
 ## Deploy en Cloudflare Pages
 
