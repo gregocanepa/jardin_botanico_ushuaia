@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderApp } from './test/renderApp.jsx'
@@ -47,6 +47,15 @@ describe('Station page', () => {
       await userEvent.click(screen.getByRole('button', { name: /Siguiente/ }))
       expect(screen.getByRole('heading', { level: 1, name: byOrder[1].name.es })).toBeInTheDocument()
     }
+  })
+
+  it('SW-013: "Siguiente" scrolls back to the top of the page', async () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo')
+    renderApp(`/estacion/${first.slug}`)
+    scrollTo.mockClear()
+    await userEvent.click(screen.getByRole('button', { name: /Siguiente/ }))
+    expect(scrollTo).toHaveBeenCalledWith(0, 0)
+    scrollTo.mockRestore()
   })
 
   it('the last station shows "Fin del recorrido"', () => {

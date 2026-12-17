@@ -1,3 +1,4 @@
+import { useLayoutEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { LanguageProvider } from './context/LanguageContext'
 import Home from './pages/Home.jsx'
@@ -8,6 +9,9 @@ import ErrorBoundary from './components/ErrorBoundary.jsx'
 
 export default function App() {
   const { pathname } = useLocation()
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
   return (
     <ErrorBoundary>
       <LanguageProvider>

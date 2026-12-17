@@ -35,7 +35,6 @@ boundaries, 404 page, bilingual content. The app still runs on sample content
 - [ ] Deploy to Cloudflare Pages (`wrangler.toml` exists) and test offline on iOS and Android
 
 ## Known bugs (tests switched off until fixed)
-- SW-013: "Siguiente" doesn't scroll back to the top (`e2e/navigation.spec.js`, `test.fixme`)
 - SW-016: `<html lang>` doesn't change when switching language (`src/App.test.jsx`, `it.todo`)
 
 ## Open decisions
