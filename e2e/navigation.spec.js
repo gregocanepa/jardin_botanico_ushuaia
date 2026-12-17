@@ -46,7 +46,7 @@ test('SW-007: unknown station slug (old or mistyped QR) shows the NotFound page'
   await expect(page.getByText(/Station "no-existe" not found/)).toHaveCount(0)
 })
 
-test.fixme('SW-013: "Siguiente" scrolls back to the top of the page', async ({ page }) => {
+test('SW-013: "Siguiente" scrolls back to the top of the page', async ({ page }) => {
   await page.goto(`/estacion/${first.slug}`)
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
   expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
