@@ -33,6 +33,9 @@ memory-bank/          # Persistent context for Claude Code sessions
 
 ## Important conventions
 
+### Code comments
+- Don't add comments unless the developer explicitly asks for them. Code should be clear enough to read without comments (descriptive names, small functions)
+
 ### Static assets (audio and images)
 - Always go in `public/`, NOT in `src/assets/`
 - Vite renames files in `src/` with a content hash at build time → hardcoded paths in JSON break in production
@@ -88,6 +91,7 @@ memory-bank/          # Persistent context for Claude Code sessions
 - Max **5 MB per precached file** (`MAX_PRECACHE_FILE_SIZE_MB` in `vite.config.js`, not an env var). A bigger file makes `npm run build` fail — re-export the audio (mono, lower bitrate) before raising the limit
 - Audio is served from the precache by a custom route that honours `Range` requests (206) — required for offline seek and for playback on iOS Safari. Do not remove it or register it after `precacheAndRoute`
 - `OfflineBanner` shows the **real** download: `src/sw.js` posts `PRECACHE_PROGRESS` per cached file, and the overlay only closes after `GET_PRECACHE_STATUS` confirms every precache entry is in Cache Storage (`src/offline/precacheStatus.js`). No timers, no localStorage flag — never tell the visitor "ready" without that check
+- Navigation fallback: if `index.html` isn't in the cache and there's no network, `src/sw.js` answers with a self-contained bilingual "volvé al Wi-Fi de la entrada" page (`src/offline/offlinePage.js`, 503). It only works when the SW is still installed — a phone that never loaded the app gets the browser's own error (nothing of ours can run); that case is covered by the signage next to each QR
 - SW is inactive in dev mode — always test offline with `npm run build && npm run preview`
 - Caches are per browser: content cached in Chrome isn't available in another browser or a QR-scanner's in-app browser. Visitors must use the same browser for the entrance QR and station QRs
 - Test offline in a normal browser tab (not an installed app): load once, go offline, close/reopen the tab, deep-link to `/estacion/{slug}`
