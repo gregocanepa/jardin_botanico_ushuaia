@@ -14,6 +14,7 @@ const makeStation = (overrides = {}) => ({
   tags: { es: ['Epífitas'], en: ['Epiphytes'] },
   audio: { es: '/audio/orquideas-es.mp4', en: '/audio/orquideas-en.mp4' },
   audioDuration: '2:34',
+  map: { x: 30, y: 62.5 },
   images: ['/images/orquideas-1.jpg'],
   links: [{ label: 'Wikipedia', url: 'https://es.wikipedia.org/wiki/Orchidaceae' }],
   ...overrides
@@ -60,7 +61,7 @@ describe('validateStations', () => {
     expect(errorsFor([station])).toEqual([])
   })
 
-  it.each(['id', 'slug', 'order', 'name', 'description', 'audio'])(
+  it.each(['id', 'slug', 'order', 'name', 'description', 'audio', 'map'])(
     'rejects a station without "%s"',
     (field) => {
       expect(errorsFor([without(makeStation(), field)])).toContain(
@@ -156,6 +157,15 @@ describe('validateStations', () => {
       'station #0 "orquideas" audioDuration: must match pattern "^\\d+:[0-5]\\d$"',
       'station #0 "orquideas" images.0: must match pattern "^/images/[^/]+\\.(jpe?g|png|webp)$"',
       'station #0 "orquideas" links.0.url: must match pattern "^https://"'
+    ])
+  })
+
+  it('rejects map positions outside the map or incomplete', () => {
+    const errors = errorsFor([makeStation({ map: { x: -1, y: 100.5 } }), second({ map: { x: 50 } })])
+    expect(errors).toEqual([
+      'station #0 "orquideas" map.x: must be >= 0',
+      'station #0 "orquideas" map.y: must be <= 100',
+      "station #1 \"cactaceas\" map: must have required property 'y'"
     ])
   })
 

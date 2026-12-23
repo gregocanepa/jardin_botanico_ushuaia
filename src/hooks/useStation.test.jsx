@@ -70,4 +70,11 @@ describe('Station page with an incomplete English translation', () => {
     await userEvent.click(screen.getAllByRole('button', { name: 'Change language' })[0])
     expect(screen.getByText('Plantas sin flores')).toBeInTheDocument()
   })
+
+  it('a station without a map position is left off the map but stays in the list', () => {
+    renderApp('/')
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /^Estación 1:/ })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Helechos/ })).toBeInTheDocument()
+  })
 })

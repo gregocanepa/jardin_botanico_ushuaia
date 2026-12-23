@@ -12,7 +12,8 @@
     "audio": {
       "es": "/audio/cartel-bienvenida-es.mp4"
     },
-    "audioDuration": "0:27"
+    "audioDuration": "0:27",
+    "map": { "x": 10.9, "y": 39.4 }
   },
   {
     "id": 2,
@@ -27,7 +28,8 @@
     "audio": {
       "es": "/audio/tocon-es.mp4"
     },
-    "audioDuration": "0:24"
+    "audioDuration": "0:24",
+    "map": { "x": 11.9, "y": 29.8 }
   },
   {
     "id": 3,
@@ -42,7 +44,8 @@
     "audio": {
       "es": "/audio/orquideas-es.mp4"
     },
-    "audioDuration": "0:32"
+    "audioDuration": "0:32",
+    "map": { "x": 17.8, "y": 33.0 }
   },
   {
     "id": 4,
@@ -57,7 +60,8 @@
     "audio": {
       "es": "/audio/bosque-zen-es.mp4"
     },
-    "audioDuration": "0:57"
+    "audioDuration": "0:57",
+    "map": { "x": 24.5, "y": 30.1 }
   },
   {
     "id": 5,
@@ -72,7 +76,8 @@
     "audio": {
       "es": "/audio/ecosistema-es.mp4"
     },
-    "audioDuration": "0:28"
+    "audioDuration": "0:28",
+    "map": { "x": 21.6, "y": 20.2 }
   },
   {
     "id": 6,
@@ -87,7 +92,8 @@
     "audio": {
       "es": "/audio/pueblo-yagan-es.mp4"
     },
-    "audioDuration": "0:26"
+    "audioDuration": "0:26",
+    "map": { "x": 30.0, "y": 24.5 }
   },
   {
     "id": 7,
@@ -102,7 +108,8 @@
     "audio": {
       "es": "/audio/arroyito-es.mp4"
     },
-    "audioDuration": "0:17"
+    "audioDuration": "0:17",
+    "map": { "x": 37.7, "y": 17.3 }
   },
   {
     "id": 8,
@@ -117,7 +124,8 @@
     "audio": {
       "es": "/audio/senda-historica-es.mp4"
     },
-    "audioDuration": "0:33"
+    "audioDuration": "0:33",
+    "map": { "x": 51.0, "y": 17.8 }
   },
   {
     "id": 9,
@@ -132,7 +140,8 @@
     "audio": {
       "es": "/audio/bosque-en-miniatura-es.mp4"
     },
-    "audioDuration": "1:00"
+    "audioDuration": "1:00",
+    "map": { "x": 58.0, "y": 12.0 }
   },
   {
     "id": 10,
@@ -147,7 +156,8 @@
     "audio": {
       "es": "/audio/pajaro-carpintero-es.mp4"
     },
-    "audioDuration": "0:44"
+    "audioDuration": "0:44",
+    "map": { "x": 64.6, "y": 13.0 }
   },
   {
     "id": 11,
@@ -162,7 +172,8 @@
     "audio": {
       "es": "/audio/bosque-perenne-es.mp4"
     },
-    "audioDuration": "0:32"
+    "audioDuration": "0:32",
+    "map": { "x": 89.1, "y": 7.7 }
   },
   {
     "id": 12,
@@ -177,7 +188,8 @@
     "audio": {
       "es": "/audio/arboles-abuelos-es.mp4"
     },
-    "audioDuration": "0:31"
+    "audioDuration": "0:31",
+    "map": { "x": 82.6, "y": 26.9 }
   },
   {
     "id": 13,
@@ -192,7 +204,8 @@
     "audio": {
       "es": "/audio/plato-de-raices-es.mp4"
     },
-    "audioDuration": "0:31"
+    "audioDuration": "0:31",
+    "map": { "x": 77.7, "y": 46.4 }
   },
   {
     "id": 14,
@@ -207,7 +220,8 @@
     "audio": {
       "es": "/audio/arbol-resiliente-es.mp4"
     },
-    "audioDuration": "0:20"
+    "audioDuration": "0:20",
+    "map": { "x": 83.2, "y": 42.0 }
   },
   {
     "id": 15,
@@ -222,7 +236,8 @@
     "audio": {
       "es": "/audio/boton-de-oro-es.mp4"
     },
-    "audioDuration": "0:29"
+    "audioDuration": "0:29",
+    "map": { "x": 67.7, "y": 71.2 }
   },
   {
     "id": 16,
@@ -237,7 +252,8 @@
     "audio": {
       "es": "/audio/arbol-de-puno-es.mp4"
     },
-    "audioDuration": "0:51"
+    "audioDuration": "0:51",
+    "map": { "x": 73.6, "y": 81.9 }
   },
   {
     "id": 17,
@@ -252,7 +268,8 @@
     "audio": {
       "es": "/audio/colaboraciones-es.mp4"
     },
-    "audioDuration": "0:25"
+    "audioDuration": "0:25",
+    "map": { "x": 84.8, "y": 81.7 }
   },
   {
     "id": 18,
@@ -267,6 +284,7 @@
     "audio": {
       "es": "/audio/senda-historica-2-es.mp4"
     },
-    "audioDuration": "0:30"
+    "audioDuration": "0:30",
+    "map": { "x": 33.5, "y": 62.3 }
   }
 ]

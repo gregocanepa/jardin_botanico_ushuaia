@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { screen } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderApp } from './test/renderApp.jsx'
 import stations from './data/stations.json'
@@ -7,12 +7,13 @@ import stations from './data/stations.json'
 const byOrder = [...stations].sort((a, b) => a.order - b.order)
 const first = byOrder[0]
 const last = byOrder[byOrder.length - 1]
+const stationList = () => within(screen.getByRole('region', { name: 'Estaciones del recorrido' }))
 
 describe('Home', () => {
   it('lists every station in "order"', () => {
     renderApp('/')
     const names = byOrder.map((s) => s.name.es)
-    const shown = screen.getAllByRole('button').map((b) => b.textContent)
+    const shown = stationList().getAllByRole('button').map((b) => b.textContent)
     const positions = names.map((n) => shown.findIndex((t) => t.includes(n)))
     expect(positions.every((p) => p >= 0)).toBe(true)
     expect(positions).toEqual([...positions].sort((a, b) => a - b))
@@ -20,7 +21,7 @@ describe('Home', () => {
 
   it('opens a station when it is tapped', async () => {
     renderApp('/')
-    await userEvent.click(screen.getByRole('button', { name: new RegExp(first.name.es) }))
+    await userEvent.click(stationList().getByRole('button', { name: new RegExp(first.name.es) }))
     expect(screen.getByRole('heading', { level: 1, name: first.name.es })).toBeInTheDocument()
   })
 })
@@ -86,6 +87,6 @@ describe('Not found', () => {
   it('"Ver todas las estaciones" goes to the station list', async () => {
     renderApp('/estacion/no-existe')
     await userEvent.click(screen.getByRole('link', { name: /Ver todas las estaciones/ }))
-    expect(screen.getByRole('button', { name: new RegExp(first.name.es) })).toBeInTheDocument()
+    expect(stationList().getByRole('button', { name: new RegExp(first.name.es) })).toBeInTheDocument()
   })
 })

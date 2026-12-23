@@ -1,8 +1,11 @@
+import { useCallback, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAllStations } from '../hooks/useStation'
 import { useLang } from '../context/LanguageContext'
 import { strings } from '../i18n/strings'
 import LanguageToggle from '../components/LanguageToggle'
+import GardenMap from '../components/GardenMap'
+import StationPreview from '../components/StationPreview'
 import styles from './Home.module.css'
 
 export default function Home() {
@@ -10,9 +13,12 @@ export default function Home() {
   const { stations } = useAllStations()
   const { lang } = useLang()
   const s = strings[lang]
+  const [selectedSlug, setSelectedSlug] = useState(null)
+  const selected = stations.find(station => station.slug === selectedSlug) ?? null
+  const closePreview = useCallback(() => setSelectedSlug(null), [])
 
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page} ${selected ? styles.withPreview : ''}`}>
 
       <header className={styles.header}>
         <div className={styles.headerRow}>
@@ -22,14 +28,15 @@ export default function Home() {
         <p className={styles.subtitle}>{s.subtitle} · {stations.length} {s.stations}</p>
       </header>
 
-      {/* TODO: agregar mapa SVG o imagen del jardín aquí */}
-      <div className={styles.mapPlaceholder}>
-        <span>{s.mapPlaceholder}</span>
-        <p>{s.comingSoon}</p>
-      </div>
+      <GardenMap
+        stations={stations}
+        selectedSlug={selectedSlug}
+        onSelect={setSelectedSlug}
+        strings={s}
+      />
 
-      <section className={styles.list}>
-        <p className={styles.listLabel}>{s.stationsList}</p>
+      <section className={styles.list} aria-labelledby="stations-list-label">
+        <p id="stations-list-label" className={styles.listLabel}>{s.stationsList}</p>
         {stations.map(station => (
           <button
             key={station.id}
@@ -46,6 +53,15 @@ export default function Home() {
           </button>
         ))}
       </section>
+
+      {selected && (
+        <StationPreview
+          station={selected}
+          strings={s}
+          onGo={() => navigate(`/estacion/${selected.slug}`)}
+          onClose={closePreview}
+        />
+      )}
 
     </div>
   )

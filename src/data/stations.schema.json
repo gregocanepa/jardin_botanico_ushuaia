@@ -27,9 +27,10 @@
       "items": { "$ref": "#/definitions/nonEmptyString" }
     },
     "audioPath": { "type": "string", "pattern": "^/audio/[^/]+\\.mp4$" },
+    "mapPercent": { "type": "number", "minimum": 0, "maximum": 100 },
     "station": {
       "type": "object",
-      "required": ["id", "slug", "order", "name", "description", "audio"],
+      "required": ["id", "slug", "order", "name", "description", "audio", "map"],
       "additionalProperties": false,
       "properties": {
         "id": { "type": "integer", "minimum": 1 },
@@ -64,6 +65,15 @@
           "properties": {
             "es": { "$ref": "#/definitions/audioPath" },
             "en": { "$ref": "#/definitions/audioPath" }
+          }
+        },
+        "map": {
+          "type": "object",
+          "required": ["x", "y"],
+          "additionalProperties": false,
+          "properties": {
+            "x": { "$ref": "#/definitions/mapPercent" },
+            "y": { "$ref": "#/definitions/mapPercent" }
           }
         },
         "audioDuration": { "type": "string", "pattern": "^\\d+:[0-5]\\d$" },

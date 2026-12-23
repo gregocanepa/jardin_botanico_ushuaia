@@ -5,7 +5,7 @@ export { stations }
 export const byOrder = [...stations].sort((a, b) => a.order - b.order)
 export const allAudio = stations.flatMap((s) => Object.values(s.audio))
 export const publicImages = readdirSync(new URL('../public/images/', import.meta.url))
-  .filter((f) => /\.(jpe?g|png|webp)$/i.test(f))
+  .filter((f) => /\.(jpe?g|png|webp|svg)$/i.test(f))
   .map((f) => `/images/${f}`)
 
 export async function loadAndWaitForOffline(page) {

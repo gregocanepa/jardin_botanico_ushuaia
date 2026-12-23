@@ -24,5 +24,5 @@ test('"Volver al recorrido" takes the visitor back to the tour once the cause is
   await page.getByRole('link', { name: /Volver al recorrido/ }).click()
   await expect(page).toHaveURL('/')
   await expect(page.getByRole('heading', { name: 'Algo salió mal' })).toBeHidden()
-  await expect(page.getByRole('button', { name: /Orquídeas/ })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Estaciones del recorrido' }).getByRole('button', { name: /Orquídeas/ })).toBeVisible()
 })
