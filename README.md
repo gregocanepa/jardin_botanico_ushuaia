@@ -48,10 +48,10 @@ npm run preview   # Preview del build local
 ## Agregar una estación nueva
 
 1. Editá `src/data/stations.json` y agregá un objeto con la misma estructura que los existentes
-2. Subí el audio a `public/audio/{slug}-es.mp4` y `public/audio/{slug}-en.mp4`
+2. Subí el audio a `public/audio/{slug}-es.mp4` (y `public/audio/{slug}-en.mp4` cuando exista la versión en inglés)
 3. Subí las imágenes a `public/images/` (`{slug}-1.jpg`, `{slug}-2.jpg`…) y referencialas en el JSON como `/images/{slug}-1.jpg`
 4. El QR de esa estación debe apuntar a `/estacion/{slug}`
-5. Corré `npm run validate:content`: chequea el JSON contra `src/data/stations.schema.json` (campos obligatorios, ambos idiomas, slug URL-safe, `id`/`slug`/`order` sin repetir, mismas claves de `facts` en los dos idiomas, audios e imágenes presentes en `public/`). Si falla, `npm run build` también falla
+5. Corré `npm run validate:content`: chequea el JSON contra `src/data/stations.schema.json` (campos obligatorios, español obligatorio e inglés opcional, slug URL-safe, `id`/`slug`/`order` sin repetir, mismas claves de `facts` en los dos idiomas cuando están los dos, audios e imágenes presentes en `public/`). Si falla, `npm run build` también falla
 
 ## Deploy en Cloudflare Pages
 

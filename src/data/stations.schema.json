@@ -9,7 +9,7 @@
     "nonEmptyString": { "type": "string", "pattern": "\\S" },
     "translatedString": {
       "type": "object",
-      "required": ["es", "en"],
+      "required": ["es"],
       "additionalProperties": false,
       "properties": {
         "es": { "$ref": "#/definitions/nonEmptyString" },
@@ -29,18 +29,7 @@
     "audioPath": { "type": "string", "pattern": "^/audio/[^/]+\\.mp4$" },
     "station": {
       "type": "object",
-      "required": [
-        "id",
-        "slug",
-        "order",
-        "name",
-        "scientificName",
-        "shortDescription",
-        "description",
-        "facts",
-        "tags",
-        "audio"
-      ],
+      "required": ["id", "slug", "order", "name", "description", "audio"],
       "additionalProperties": false,
       "properties": {
         "id": { "type": "integer", "minimum": 1 },
@@ -52,7 +41,7 @@
         "description": { "$ref": "#/definitions/translatedString" },
         "facts": {
           "type": "object",
-          "required": ["es", "en"],
+          "required": ["es"],
           "additionalProperties": false,
           "properties": {
             "es": { "$ref": "#/definitions/facts" },
@@ -61,7 +50,7 @@
         },
         "tags": {
           "type": "object",
-          "required": ["es", "en"],
+          "required": ["es"],
           "additionalProperties": false,
           "properties": {
             "es": { "$ref": "#/definitions/tags" },
@@ -70,7 +59,7 @@
         },
         "audio": {
           "type": "object",
-          "required": ["es", "en"],
+          "required": ["es"],
           "additionalProperties": false,
           "properties": {
             "es": { "$ref": "#/definitions/audioPath" },

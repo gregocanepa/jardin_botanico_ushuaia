@@ -39,8 +39,8 @@ export default function Home() {
             <div className={styles.stationNum}>{station.order}</div>
             <div className={styles.stationInfo}>
               <p className={styles.stationName}>{station.name}</p>
-              <p className={styles.stationSci}>{station.scientificName}</p>
-              <p className={styles.stationDesc}>{station.shortDescription}</p>
+              {station.scientificName && <p className={styles.stationSci}>{station.scientificName}</p>}
+              {station.shortDescription && <p className={styles.stationDesc}>{station.shortDescription}</p>}
             </div>
             <span className={styles.arrow}>›</span>
           </button>

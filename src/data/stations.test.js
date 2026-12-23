@@ -12,7 +12,7 @@ const PUBLIC_DIR = fileURLToPath(new URL('../../public', import.meta.url))
 const publicFileExists = (path) => existsSync(PUBLIC_DIR + path)
 
 describe('stations.json', () => {
-  it('passes the content validation (schema, unique ids/slugs/order, both languages, assets in public/)', () => {
+  it('passes the content validation (schema, unique ids/slugs/order, Spanish required, assets in public/)', () => {
     expect(validateStations(stations, { assetExists: publicFileExists })).toEqual([])
   })
 

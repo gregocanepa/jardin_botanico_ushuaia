@@ -38,7 +38,7 @@ export default function Station() {
         <div className={styles.heroContent}>
           <span className={styles.badge}>{s.stationLabel} {station.order}</span>
           <h1 className={styles.name}>{station.name}</h1>
-          <p className={styles.sci}>{station.scientificName}</p>
+          {station.scientificName && <p className={styles.sci}>{station.scientificName}</p>}
         </div>
       </header>
 
@@ -52,26 +52,30 @@ export default function Station() {
         <p className={styles.body}>{station.description}</p>
       </section>
 
-      <section className={styles.section}>
-        <p className={styles.label}>{s.data}</p>
-        <div className={styles.factsGrid}>
-          {Object.entries(station.facts).map(([key, val]) => (
-            <div key={key} className={styles.factCard}>
-              <p className={styles.factLabel}>{s.factLabels[key] || key}</p>
-              <p className={styles.factValue}>{val}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      {Object.keys(station.facts).length > 0 && (
+        <section className={styles.section}>
+          <p className={styles.label}>{s.data}</p>
+          <div className={styles.factsGrid}>
+            {Object.entries(station.facts).map(([key, val]) => (
+              <div key={key} className={styles.factCard}>
+                <p className={styles.factLabel}>{s.factLabels[key] || key}</p>
+                <p className={styles.factValue}>{val}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
-      <section className={styles.section}>
-        <p className={styles.label}>{s.features}</p>
-        <div className={styles.tags}>
-          {station.tags.map(tag => (
-            <span key={tag} className={styles.tag}>{tag}</span>
-          ))}
-        </div>
-      </section>
+      {station.tags.length > 0 && (
+        <section className={styles.section}>
+          <p className={styles.label}>{s.features}</p>
+          <div className={styles.tags}>
+            {station.tags.map(tag => (
+              <span key={tag} className={styles.tag}>{tag}</span>
+            ))}
+          </div>
+        </section>
+      )}
 
       {station.links?.length > 0 && (
         <section className={styles.section}>

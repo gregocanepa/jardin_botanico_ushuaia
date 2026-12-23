@@ -48,7 +48,7 @@ memory-bank/          # Persistent context for Claude Code sessions
 - No external UI libraries
 
 ### Station data shape
-Schema: `src/data/stations.schema.json` (`additionalProperties: false` — a new field must be added to the schema too). `src/data/validateStations.js` runs it plus the checks a schema can't express (unique `id`/`slug`/`order`, same `facts` keys per language, assets exist in `public/`). It runs on `npm run validate:content`, before every `npm run build`, and in CI (`.github/workflows/ci.yml`).
+Schema: `src/data/stations.schema.json` (`additionalProperties: false` — a new field must be added to the schema too). Required: `id`, `slug`, `order`, `name`, `description`, `audio`; the rest is optional and the pages hide what's missing. `description` paragraphs are separated by `\n\n`. `src/data/validateStations.js` runs it plus the checks a schema can't express (unique `id`/`slug`/`order`, same `facts` keys when both languages are present, assets exist in `public/`). It runs on `npm run validate:content`, before every `npm run build`, and in CI (`.github/workflows/ci.yml`).
 ```json
 {
   "id": 1,
@@ -78,7 +78,7 @@ Schema: `src/data/stations.schema.json` (`additionalProperties: false` — a new
 
 ### Translations
 - Translated fields (`name`, `shortDescription`, `description`, `facts`, `tags`, `audio`) are `{ es, en }`; `useStation.resolve()` falls back to Spanish when a translation is missing or empty (warns in dev), so a gap never crashes a page
-- The fallback is a runtime safety net only: `src/data/stations.test.js` still requires every field in both languages before deploy
+- English is optional for now (no English audio or texts yet): the schema requires only `es` in each translated field, so a missing `en` shows the Spanish content. Spanish is still required before deploy
 
 ### Routes
 - `/` → Home (station list + garden map)
@@ -101,7 +101,7 @@ Schema: `src/data/stations.schema.json` (`additionalProperties: false` — a new
 - `npm test` — unit tests (Vitest + Testing Library, jsdom). Config: `vitest.config.js` (no PWA plugin; `virtual:pwa-register/react` is mocked in `src/test/`)
 - `npm run test:e2e` — E2E (Playwright) against the **production build** (`npm run build && vite preview` on :4173). Offline tests live in `e2e/offline.spec.js`
 - E2E uses **Google Chrome** (`channel: 'chrome'`), not Playwright's Chromium — Chromium has no AAC codec, so the `.mp4` narration can't play there
-- `src/data/stations.test.js` validates content: unique ids/slugs/order, URL-safe slugs, both languages, and that every audio/image path exists in `public/`
+- `src/data/stations.test.js` validates content: unique ids/slugs/order, URL-safe slugs, Spanish present, and that every audio/image path exists in `public/`
 - Known bugs not fixed yet are `it.todo` / `test.fixme` named with their task ID (e.g. `SW-007`). When fixing one, turn its test on
 - Every fix or feature should come with a test that fails without it
 
