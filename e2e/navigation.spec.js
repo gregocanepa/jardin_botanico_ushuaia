@@ -6,7 +6,7 @@ const last = byOrder[byOrder.length - 1]
 
 test('home → station → next → end of tour', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('button', { name: new RegExp(first.name.es) }).click()
+  await page.getByRole('region', { name: 'Estaciones del recorrido' }).getByRole('button', { name: new RegExp(first.name.es) }).click()
   await expect(page).toHaveURL(`/estacion/${first.slug}`)
   await expect(page.getByRole('heading', { level: 1, name: first.name.es })).toBeVisible()
 

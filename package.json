@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "validate:content": "node scripts/validate-stations.js",
+    "map:placeholder": "node scripts/make-placeholder-map.js",
     "build": "npm run validate:content && vite build",
     "preview": "vite preview",
     "test": "vitest run",

@@ -19,7 +19,7 @@
 - [x] `src/index.css` with global CSS variables and reset
 - [x] `useStation.js` hook (data access abstraction)
 - [x] `AudioPlayer.jsx` with play/pause, progress bar, seek
-- [x] `Home.jsx` — station list (map placeholder pending)
+- [x] `Home.jsx` — garden map (placeholder art) + station list
 - [x] `Station.jsx` — full individual station page
 - [x] `NotFound.jsx` — error page for outdated QR codes
 - [x] `stations.json` with 2 sample stations (Orquídeas, Cactáceas)
@@ -37,7 +37,7 @@
 - [ ] Photograph or source plant photos
 
 ### Missing features
-- [ ] Garden map on Home screen (image or SVG)
+- [x] Garden map on Home screen — working with placeholder art; final art from the designer pending
 - [ ] Photo gallery on Station page
 - [ ] Welcome screen with offline download instructions
 - [x] Download progress indicator on first visit (real progress, verified against Cache Storage — SW-004)

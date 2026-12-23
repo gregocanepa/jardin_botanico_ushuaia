@@ -21,6 +21,12 @@ test.describe('after the first visit, offline', () => {
     }
   })
 
+  test('the garden map renders offline', async ({ page }) => {
+    await page.goto('/')
+    const image = page.getByRole('group', { name: 'Mapa del jardín' }).getByRole('img')
+    await expect.poll(() => image.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true)
+  })
+
   test('images are served from the cache', async ({ page }) => {
     for (const path of publicImages) {
       const res = await page.evaluate(async (p) => {
