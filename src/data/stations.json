@@ -1,94 +1,272 @@
 [
   {
     "id": 1,
-    "slug": "orquideas",
+    "slug": "cartel-bienvenida",
     "order": 1,
     "name": {
-      "es": "Orquídeas",
-      "en": "Orchids"
-    },
-    "scientificName": "Familia Orchidaceae",
-    "shortDescription": {
-      "es": "Una de las familias de plantas con flores más diversas del planeta.",
-      "en": "One of the most diverse flowering plant families on the planet."
+      "es": "Bienvenida"
     },
     "description": {
-      "es": "Las orquídeas son una de las familias de plantas con flores más diversas del planeta, con más de 28.000 especies reconocidas. Se adaptan a casi todos los hábitats terrestres, desde selvas tropicales hasta estepas frías. Su relación con los polinizadores es extraordinariamente específica: muchas especies han evolucionado para atraer a un único insecto.",
-      "en": "Orchids are one of the most diverse flowering plant families on the planet, with more than 28,000 recognized species. They adapt to almost all terrestrial habitats, from tropical rainforests to cold steppes. Their relationship with pollinators is extraordinarily specific: many species have evolved to attract a single insect."
-    },
-    "facts": {
-      "es": {
-        "familia": "Orchidaceae",
-        "especies": "+28.000",
-        "habitat": "Tropical y templado",
-        "floracion": "Varía por especie"
-      },
-      "en": {
-        "familia": "Orchidaceae",
-        "especies": "+28,000",
-        "habitat": "Tropical and temperate",
-        "floracion": "Varies by species"
-      }
-    },
-    "tags": {
-      "es": ["Epífitas", "Polinización específica", "Larga vida", "Flores simétricas"],
-      "en": ["Epiphytes", "Specific pollination", "Long-lived", "Symmetrical flowers"]
+      "es": "Te damos la bienvenida al jardín botánico de Ushuaia. Este es un espacio de conservación de 10,6 hectáreas de bosque nativo. Te invitamos a recorrer la senda de interpretación Ashunna, que significa Sendero del Bosque en lengua yagán. Es un recorrido de 1.3 km, que no presenta dificultad para caminar, y que recorre distintos ambientes del bosque fueguino. Recordá mantenerte dentro de los límites del sendero."
     },
     "audio": {
-      "es": "/audio/orquideas-es.mp4",
-      "en": "/audio/orquideas-en.mp4"
+      "es": "/audio/cartel-bienvenida-es.mp4"
     },
-    "audioDuration": "2:34",
-    "images": [],
-    "links": [
-      { "label": "Wikipedia — Orchidaceae", "url": "https://es.wikipedia.org/wiki/Orchidaceae" },
-      { "label": "iNaturalist — observaciones", "url": "https://www.inaturalist.org/taxa/47217-Orchidaceae" }
-    ]
+    "audioDuration": "0:27"
   },
   {
     "id": 2,
-    "slug": "cactaceas",
+    "slug": "tocon",
     "order": 2,
     "name": {
-      "es": "Cactáceas",
-      "en": "Cacti"
-    },
-    "scientificName": "Familia Cactaceae",
-    "shortDescription": {
-      "es": "Maestras de la supervivencia en ambientes extremadamente secos.",
-      "en": "Masters of survival in extremely dry environments."
+      "es": "Tocón"
     },
     "description": {
-      "es": "Las cactáceas son plantas suculentas adaptadas a la vida en condiciones de escasez hídrica. Sus tallos carnosos almacenan agua, mientras que sus espinas — hojas modificadas — reducen la pérdida de humedad y disuaden a los herbívoros. La mayoría son nativas de América, con especial diversidad en México y Argentina.",
-      "en": "Cacti are succulent plants adapted to life in water-scarce conditions. Their fleshy stems store water, while their spines — modified leaves — reduce moisture loss and deter herbivores. Most are native to the Americas, with special diversity in Mexico and Argentina."
-    },
-    "facts": {
-      "es": {
-        "familia": "Cactaceae",
-        "especies": "+1.700",
-        "habitat": "Zonas áridas y semiáridas",
-        "floracion": "Primavera - verano"
-      },
-      "en": {
-        "familia": "Cactaceae",
-        "especies": "+1,700",
-        "habitat": "Arid and semi-arid zones",
-        "floracion": "Spring - summer"
-      }
-    },
-    "tags": {
-      "es": ["Suculentas", "Resistentes", "Nativas de América", "Espinas protectoras"],
-      "en": ["Succulents", "Hardy", "Native to the Americas", "Protective spines"]
+      "es": "Hace más de 100 años, leñadores que trabajaban en aserraderos instalados en la costa del Canal Beagle, se metían en el bosque en busca de leña que se usaba para fabricar casas y también para calefacción.\n\nEste tocón es uno de tantos que encontraremos a lo largo de la senda, y nos cuenta esa historia de cómo fue poblándose Ushuaia por inmigrantes venidos de distintos lugares del mundo."
     },
     "audio": {
-      "es": "/audio/cactaceas-es.mp4",
-      "en": "/audio/cactaceas-en.mp4"
+      "es": "/audio/tocon-es.mp4"
     },
-    "audioDuration": "2:10",
-    "images": [],
-    "links": [
-      { "label": "Wikipedia — Cactaceae", "url": "https://es.wikipedia.org/wiki/Cactaceae" },
-      { "label": "iNaturalist — observaciones", "url": "https://www.inaturalist.org/taxa/47855-Cactaceae" }
-    ]
+    "audioDuration": "0:24"
+  },
+  {
+    "id": 3,
+    "slug": "orquideas",
+    "order": 3,
+    "name": {
+      "es": "Orquídeas"
+    },
+    "description": {
+      "es": "Las orquídeas son las flores más evolucionadas del mundo vegetal, han desarrollado estrategias para la polinización con las que engañan a los insectos para atraerlos y así lograr su propósito de reproducción. En TDF hay cinco especies de orquídeas. En estas latitudes, a diferencia de zonas tropicales, las orquídeas crecen en forma terrestre. Aquí vemos la orquídea amarilla, Gavilea lutea, también llamada varita amarilla, por el color de sus flores apenas entreabiertas que aparecen en una vara floral."
+    },
+    "audio": {
+      "es": "/audio/orquideas-es.mp4"
+    },
+    "audioDuration": "0:32"
+  },
+  {
+    "id": 4,
+    "slug": "bosque-zen",
+    "order": 4,
+    "name": {
+      "es": "Plaza Zen"
+    },
+    "description": {
+      "es": "Los árboles de este bosque pertenecen al género Nothofagus. A nuestro alrededor la mayoría de ellos son lengas, y en el centro de esta plaza encontramos un ejemplar añoso de coihue, árbol de hojas siempre verdes.\n\nSi comparamos las hojas de estas dos especies, vemos que las del coihue o guindo son más rígidas, de borde aserrado y aceradas al tacto. Las de lenga, en cambio, son más flexibles, muestran nervaduras regulares que llegan hasta el borde de la hoja, y cada dos nervaduras el borde tiene dos lóbulos redondeados, como un corazón . La lenga pierde las hojas pero antes llena el bosque de hermosos tonos amarillos y anaranjados.\n\nEl género Nothofagus ha existido desde hace millones de años, desde el tiempo de Gondwana, cuando nuestro continente era uno con la Antártida. Se han encontrado fósiles de Nothofagus en la Antártida de 80 millones de años de antigüedad."
+    },
+    "audio": {
+      "es": "/audio/bosque-zen-es.mp4"
+    },
+    "audioDuration": "0:57"
+  },
+  {
+    "id": 5,
+    "slug": "ecosistema",
+    "order": 5,
+    "name": {
+      "es": "Ecosistema"
+    },
+    "description": {
+      "es": "\"La palabra ecosistema describe una comunidad de organismos, vegetación, animales e incluso bacterias y otros microorganismos, y sus relaciones con los elementos abióticos del lugar donde viven, es decir, con la luz solar, el agua, el suelo, la temperatura, el relieve\". Este bosque que nos rodea no sólo está compuesto de árboles, sino que es una comunidad donde todos los elementos dependen unos de otros para subsistir y desarrollarse."
+    },
+    "audio": {
+      "es": "/audio/ecosistema-es.mp4"
+    },
+    "audioDuration": "0:28"
+  },
+  {
+    "id": 6,
+    "slug": "pueblo-yagan",
+    "order": 6,
+    "name": {
+      "es": "Pueblo yagán"
+    },
+    "description": {
+      "es": "Hace más de 7000 mil años, las costas del Beagle eran habitadas por el Pueblo Yagán. Ellos navegaban las aguas heladas en canoas que confeccionaban usando corteza de coihue.\n\nSe alimentaban básicamente del mar y también de algunas plantas.\n\nAquí, tenemos dos ejemplares que pertenecen al ambiente costero. El notro lo usaban para…. y con la madera de leña confeccionaban los remos."
+    },
+    "audio": {
+      "es": "/audio/pueblo-yagan-es.mp4"
+    },
+    "audioDuration": "0:26"
+  },
+  {
+    "id": 7,
+    "slug": "arroyito",
+    "order": 7,
+    "name": {
+      "es": "Arroyito"
+    },
+    "description": {
+      "es": "En este lugar, junto al arroyito, podés detenerte unos instantes, cerrar los ojos y escuchar el sonido del agua correr.\n\nSi tuvieras que elegir una palabra, ¿cuál sería?\n\nLlevátela con vos, es el regalo del bosque."
+    },
+    "audio": {
+      "es": "/audio/arroyito-es.mp4"
+    },
+    "audioDuration": "0:17"
+  },
+  {
+    "id": 8,
+    "slug": "senda-historica",
+    "order": 8,
+    "name": {
+      "es": "Senda histórica"
+    },
+    "description": {
+      "es": "Los leñadores se metían en el bosque buscando árboles de troncos grandes. Lo hacían en invierno y en verano volvían a buscarlos con bueyes. Así, podían arrastrarlos y trasladarlos al aserradero.\n\nEste pequeño tramo del camino pertenece a una senda antigua de leñadores. Una forma de darte cuenta es observar el ancho y que en los costados hay tocones.\n\nHoy solo podemos trazar en nuestra imaginación el camino que hicieron los leñadores ya que la ciudad fue creciendo y muchas casas se edificaron sobre estas sendas."
+    },
+    "audio": {
+      "es": "/audio/senda-historica-es.mp4"
+    },
+    "audioDuration": "0:33"
+  },
+  {
+    "id": 9,
+    "slug": "bosque-en-miniatura",
+    "order": 9,
+    "name": {
+      "es": "Bosque en miniatura"
+    },
+    "description": {
+      "es": "Llegamos al sector más alto de nuestro recorrido. Aquí crece una gran variedad de musgos y líquenes, y por eso lo llamamos el bosque en miniatura. Acercate y observá el suelo: esas almohadillas que lo tapizan son musgos. Pertenecen al grupo de las briofitas, parientes de las plantas que hace más de 400 millones de años comenzaron a colonizar la tierra firme. Junto a ellos viven los líquenes, que no son plantas, sino una asociación entre hongos y algas o cianobacterias. Aunque pasen inadvertidas, las briofitas cumplen funciones enormes: retienen agua, reciclan nutrientes, participan en el balance de carbono del planeta y preparan el terreno para que otras plantas puedan crecer. Además, entre sus diminutos tallos y hojas encuentran refugio innumerables seres vivos, desde organismos microscópicos hasta pequeños invertebrados. Te invitamos a mirar de cerca: a tus pies hay un bosque entero."
+    },
+    "audio": {
+      "es": "/audio/bosque-en-miniatura-es.mp4"
+    },
+    "audioDuration": "1:00"
+  },
+  {
+    "id": 10,
+    "slug": "pajaro-carpintero",
+    "order": 10,
+    "name": {
+      "es": "Pájaro carpintero"
+    },
+    "description": {
+      "es": "El pájaro carpintero es un ave que avistamos con frecuencia de Tierra del Fuego, al transitar por el bosque podemos prestar atención al golpeteo de su pico en los troncos y a su sonido característico. Se los ve en pareja y también acompañados de su cría. El carpintero gigante pica los árboles para encontrar larvas e insectos de los que se alimenta. Usa su pico para perforar el tronco, introduce su lengua y las larvas se adhieren a la sustancia pegajosa de la lengua. Esta lengua larguísima vuelve a alojarse en el cráneo del carpintero una vez que termina de alimentarse.Es habitual verlos trepar los troncos de los árboles ayudándose  con la cola como una tercera pata."
+    },
+    "audio": {
+      "es": "/audio/pajaro-carpintero-es.mp4"
+    },
+    "audioDuration": "0:44"
+  },
+  {
+    "id": 11,
+    "slug": "bosque-perenne",
+    "order": 11,
+    "name": {
+      "es": "Bosque perenne"
+    },
+    "description": {
+      "es": "A lo largo del sendero Ashunna, atravesarás distintos tipos de bosque. Ahora estás ingresando al bosque siempreverde.\n\nSi mirás hacia tu izquierda notarás que el color de las hojas es de un verde más intenso. Se trata del bosque de guindos. En invierno es aún más fácil darse cuenta porque, a diferencia de la lenga y el ñire, son árboles de hojas perennes. Es decir, permanecen todo el año.\n\nAl coihue o guindo le gusta el suelo con más humedad y vivir en el bosque en grupo porque así se protege de los vientos."
+    },
+    "audio": {
+      "es": "/audio/bosque-perenne-es.mp4"
+    },
+    "audioDuration": "0:32"
+  },
+  {
+    "id": 12,
+    "slug": "arboles-abuelos",
+    "order": 12,
+    "name": {
+      "es": "Árboles abuelos"
+    },
+    "description": {
+      "es": "Dentro del jardín botánico contamos con muy pocos abuelos. Estos ejemplares superan los 250 años.\n\nLa corteza de un árbol es como su piel y su escudo protector. En los Nothofagus, su apariencia y textura cambian drásticamente con la edad, contando la historia del bosque. Así, a medida que el árbol atraviesa las distintas etapas del ciclo de su vida, su corteza presenta distintas características y nos da pistas para saber en qué fase se encuentra."
+    },
+    "audio": {
+      "es": "/audio/arboles-abuelos-es.mp4"
+    },
+    "audioDuration": "0:31"
+  },
+  {
+    "id": 13,
+    "slug": "plato-de-raices",
+    "order": 13,
+    "name": {
+      "es": "Plato de raíces"
+    },
+    "description": {
+      "es": "En Tierra del Fuego los vientos pueden voltear árboles. Esto también sucede por la inestabilidad del suelo dada por la cantidad de agua que puede bajar de la montaña o por lluvias copiosas. Si el caudal es mayor que lo que puede absorber el bosque, las raíces superficiales de los Nothofagus no logran sostener en pie al árbol y caen.\n\nPero incluso así, el ecosistema no muere sino que se transforma. Esa masa de raíces y de tierra volteada se convierte en un nuevo hábitat para microorganismos y pequeños invertebrados."
+    },
+    "audio": {
+      "es": "/audio/plato-de-raices-es.mp4"
+    },
+    "audioDuration": "0:31"
+  },
+  {
+    "id": 14,
+    "slug": "arbol-resiliente",
+    "order": 14,
+    "name": {
+      "es": "Árbol resiliente"
+    },
+    "description": {
+      "es": "Aunque un árbol esté caído, no significa que esté muerto. Si el tronco permanece sano y el sistema radicular sigue intacto, la planta podrá alimentarse de los nutrientes necesarios, podrá tomar agua e incluso podrá sacar nuevos brotes.\n\nLa naturaleza siempre encuentra la manera de reorganizarse, adaptarse y volver a empezar."
+    },
+    "audio": {
+      "es": "/audio/arbol-resiliente-es.mp4"
+    },
+    "audioDuration": "0:20"
+  },
+  {
+    "id": 15,
+    "slug": "boton-de-oro",
+    "order": 15,
+    "name": {
+      "es": "Botón de oro"
+    },
+    "description": {
+      "es": "En la temporada estival este sector se cubre de amarillo. Si mirás con atención notarás que se trata de dos tipos de botón de oro. Uno nativo y otro introducido.\n\nLa presencia del botón de oro fueguino es crucial para el equilibrio del ecosistema interactuando con la fauna local de formas que la flora exótica no puede reemplazar.\n\nEn cambio, el botón de oro común o europeo desplaza a la flora nativa al competir con recursos y expandirse con rapidez, gracias a sus estolones."
+    },
+    "audio": {
+      "es": "/audio/boton-de-oro-es.mp4"
+    },
+    "audioDuration": "0:29"
+  },
+  {
+    "id": 16,
+    "slug": "arbol-de-puno",
+    "order": 16,
+    "name": {
+      "es": "Árbol de puño"
+    },
+    "description": {
+      "es": "Este Nothofagus es uno de los ejemplares ancianos del JBU. Su formación especial, su gran “nudo”, le dio el nombre de “el árbol del puño”.\n\n¿Qué es lo que le pasó?\n\nExiste un hongo que parasita los árboles denominado Citaría darwinii, dado que fue descrito por primera vez para los navegantes europeos por Charles Darwin cuando recorrió estas costas en 1833. La citaria produce una reacción en el árbol, que toma la forma de nudos. en este caso de gran dimensión. Las fructificaciones del hongo son comestibles, aparecen en la primavera tardía, son de color amarillo-anaranjado. Los yámanas los consumían, de ahí su nombre Pan de Indio. En el resto de la Patagonia se los llama llao-llao, que en lengua mapuche significa “dulce”."
+    },
+    "audio": {
+      "es": "/audio/arbol-de-puno-es.mp4"
+    },
+    "audioDuration": "0:51"
+  },
+  {
+    "id": 17,
+    "slug": "colaboraciones",
+    "order": 17,
+    "name": {
+      "es": "Colaboraciones"
+    },
+    "description": {
+      "es": "Buscamos inspirar a la comunidad local y a sus visitantes de todo el mundo a descubrir, valorar y proteger el patrimonio natural y cultural de nuestra región.\n\nLa biodiversidad, además de su valor intrínseco, tiene un importante papel en la identidad y el desarrollo cultural de las personas. Es el soporte de procesos esenciales para la vida en nuestro planeta. Cuidar de ella es una responsabilidad colectiva."
+    },
+    "audio": {
+      "es": "/audio/colaboraciones-es.mp4"
+    },
+    "audioDuration": "0:25"
+  },
+  {
+    "id": 18,
+    "slug": "senda-historica-2",
+    "order": 18,
+    "name": {
+      "es": "Senda histórica parte 2"
+    },
+    "description": {
+      "es": "A lo largo de esta senda histórica que vincula el contexto socio-histórico de la ciudad con el bosque podemos preguntarnos: ¿cómo era Ushuaia hace cien años?\n\nAquí, en el JBU se hallan tocones que datan de la década del 20 y son los vestigios más antiguos del paso de los primeros leñadores.\n\nLos caminos que usaron los leñadores luego se transformaron en calles, accesos, incluso rutas. Es decir, el trabajo de los leñadores facilitó el crecimiento de la ciudad."
+    },
+    "audio": {
+      "es": "/audio/senda-historica-2-es.mp4"
+    },
+    "audioDuration": "0:30"
   }
 ]

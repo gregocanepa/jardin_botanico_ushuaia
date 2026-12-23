@@ -52,7 +52,15 @@ describe('validateStations', () => {
     expect(errorsFor({})).toEqual(['stations: must be array'])
   })
 
-  it.each(['id', 'slug', 'order', 'name', 'scientificName', 'shortDescription', 'description', 'facts', 'tags', 'audio'])(
+  it('accepts a station with only id, slug, order, name, description and audio', () => {
+    const station = ['scientificName', 'shortDescription', 'facts', 'tags', 'audioDuration', 'images', 'links'].reduce(
+      without,
+      makeStation()
+    )
+    expect(errorsFor([station])).toEqual([])
+  })
+
+  it.each(['id', 'slug', 'order', 'name', 'description', 'audio'])(
     'rejects a station without "%s"',
     (field) => {
       expect(errorsFor([without(makeStation(), field)])).toContain(
@@ -61,12 +69,21 @@ describe('validateStations', () => {
     }
   )
 
+  it('accepts a station in Spanish only', () => {
+    const station = makeStation()
+    const spanishOnly = ['name', 'shortDescription', 'description', 'facts', 'tags', 'audio'].reduce(
+      (acc, field) => ({ ...acc, [field]: { es: station[field].es } }),
+      station
+    )
+    expect(errorsFor([spanishOnly])).toEqual([])
+  })
+
   it.each(['name', 'shortDescription', 'description', 'facts', 'tags', 'audio'])(
-    'rejects "%s" missing the English translation',
+    'rejects "%s" missing the Spanish text',
     (field) => {
       const station = makeStation()
-      const errors = errorsFor([{ ...station, [field]: { es: station[field].es } }])
-      expect(errors).toContain(`station #0 "orquideas" ${field}: must have required property 'en'`)
+      const errors = errorsFor([{ ...station, [field]: { en: station[field].en } }])
+      expect(errors).toContain(`station #0 "orquideas" ${field}: must have required property 'es'`)
     }
   )
 

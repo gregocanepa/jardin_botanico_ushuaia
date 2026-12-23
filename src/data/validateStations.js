@@ -45,10 +45,11 @@ function duplicateErrors(stations, field) {
 function factKeyErrors(stations) {
   return stations.flatMap((station, index) => {
     const facts = station.facts
-    if (!LANGS.every((lang) => facts?.[lang] && typeof facts[lang] === 'object')) return []
-    const [reference, ...others] = LANGS.map((lang) => Object.keys(facts[lang]).sort().join(', '))
+    const langs = LANGS.filter((lang) => facts?.[lang] && typeof facts[lang] === 'object')
+    if (langs.length < 2) return []
+    const [reference, ...others] = langs.map((lang) => Object.keys(facts[lang]).sort().join(', '))
     return others.some((keys) => keys !== reference)
-      ? [`${stationLabel(stations, index)} facts: keys differ between languages (${LANGS.map((lang) => `${lang}: ${Object.keys(facts[lang]).join(', ')}`).join(' / ')})`]
+      ? [`${stationLabel(stations, index)} facts: keys differ between languages (${langs.map((lang) => `${lang}: ${Object.keys(facts[lang]).join(', ')}`).join(' / ')})`]
       : []
   })
 }
